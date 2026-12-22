@@ -25,7 +25,7 @@ export default function Services() {
   const uid = useId();
 
   return (
-    <section aria-labelledby="services-title" className="relative overflow-hidden bg-ink-950 py-28 sm:py-36">
+    <section aria-labelledby="services-title" className="relative overflow-hidden bg-ink-950 py-20 sm:py-24">
       <div aria-hidden="true" className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,black,transparent)]" />
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="mx-auto max-w-3xl text-center">

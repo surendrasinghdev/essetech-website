@@ -1,7 +1,6 @@
-import Link from "next/link";
+import { ActionLink } from "@/components/ui/Button";
 import { careers } from "@/content/site";
 import { Reveal } from "@/components/ui/Reveal";
-import { Arrow } from "./Hero";
 
 export default function Careers() {
   return (
@@ -26,10 +25,7 @@ export default function Careers() {
               </li>
             ))}
           </ul>
-          <Link href={careers.cta.href} className="btn-ghost">
-            {careers.cta.label}
-            <Arrow />
-          </Link>
+          <ActionLink href={careers.cta.href} variant="outline">{careers.cta.label}</ActionLink>
         </Reveal>
       </div>
     </section>

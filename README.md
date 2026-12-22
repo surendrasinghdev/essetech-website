@@ -34,3 +34,21 @@ All homepage copy lives in `src/content/site.ts`, based on the live site (essete
 - `src/components/home/` – homepage sections (Hero + animated `VaultCabinet`, Stats, Services, Layers, CommandCenter, Process, CTA)
 - `src/components/layout/` – Navbar, Footer
 - `src/components/ui/` – shared animation helpers
+
+## Pages
+
+| Route | Source |
+| --- | --- |
+| `/` | `src/app/page.tsx` |
+| `/about/` | `src/app/about/page.tsx` |
+| `/services/` and `/services/<slug>/` (8 pages) | `src/app/services/`, content in `src/content/services.ts` |
+| `/blog/` and `/blog/<slug>/` | `src/app/blog/`, posts in `src/content/blog.ts` |
+| `/team/` | `src/app/team/page.tsx`, people in `src/content/team.ts` |
+| `/contact/` | `src/app/contact/page.tsx` |
+
+## Contact form
+
+The site is static, so the form needs somewhere to send submissions. Set
+`NEXT_PUBLIC_FORM_ENDPOINT` at build time to a form-backend URL (for example a
+Formspree form endpoint). Without it, submitting opens the visitor's email app
+with the message pre-filled to the address in `src/content/site.ts`.

@@ -1,31 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { animate, motion, useInView, useReducedMotion } from "motion/react";
-import Link from "next/link";
+import { motion } from "motion/react";
+import { ActionLink } from "@/components/ui/Button";
 import { about } from "@/content/site";
+import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
-import { Arrow } from "./Hero";
-
-function Counter({ value, decimals = 0 }: { value: number; decimals?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const reduce = useReducedMotion();
-  const [n, setN] = useState(reduce ? value : 0);
-
-  useEffect(() => {
-    if (!inView || reduce) return;
-    const c = animate(0, value, { duration: 2, ease: [0.16, 1, 0.3, 1], onUpdate: setN });
-    return () => c.stop();
-  }, [inView, reduce, value]);
-
-  return <span ref={ref}>{n.toFixed(decimals)}</span>;
-}
 
 /** About block: bar-code style "data wall" and copy on the left, metrics and registrations on the right. */
 export default function Stats() {
   return (
-    <section aria-labelledby="about-title" className="relative overflow-hidden bg-ink-950 py-28 sm:py-36">
+    <section aria-labelledby="about-title" className="relative overflow-hidden bg-ink-950 py-20 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-16 px-5 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
         <div className="relative flex flex-col gap-10">
           {/* animated vertical data bars */}
@@ -72,14 +56,11 @@ export default function Stats() {
             ))}
           </Reveal>
           <Reveal delay={0.2}>
-            <Link href={about.cta.href} className="btn-ghost">
-              {about.cta.label}
-              <Arrow />
-            </Link>
+            <ActionLink href={about.cta.href} variant="outline">{about.cta.label}</ActionLink>
           </Reveal>
         </div>
 
-        <dl className="grid grid-cols-1 gap-px self-start overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.06] sm:grid-cols-2 lg:mt-16">
+        <dl className="grid grid-cols-1 gap-px self-start overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.06] sm:grid-cols-2 lg:mt-10">
           {about.stats.map((s, i) => (
             <motion.div
               key={s.label}

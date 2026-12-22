@@ -39,7 +39,7 @@ export default function CommandCenter() {
   const glow = useTransform(p, [0, 1], [0, 1]);
 
   return (
-    <section aria-labelledby="command-title" className="relative overflow-hidden bg-ink-950 pb-28 pt-10 sm:pb-40">
+    <section aria-labelledby="command-title" className="relative overflow-hidden bg-ink-950 pb-20 pt-10 sm:pb-24">
       <div className="mx-auto max-w-6xl px-5">
         <div className="mx-auto max-w-3xl text-center">
           <Reveal><p className="eyebrow">{command.eyebrow}</p></Reveal>

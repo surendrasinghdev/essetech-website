@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { ActionLink } from "@/components/ui/Button";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { hero } from "@/content/site";
@@ -12,6 +12,37 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 // One filing-cabinet "tile" (drawer face + handle + label plate) for the corridor walls.
 const DRAWER_TILE =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='104'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23262c2d'/%3E%3Cstop offset='1' stop-color='%23121617'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='150' height='104' fill='%23070909'/%3E%3Crect x='4' y='4' width='142' height='96' rx='3' fill='url(%23g)' stroke='%23343b3d'/%3E%3Crect x='12' y='12' width='126' height='80' rx='2' fill='none' stroke='%23000' stroke-opacity='.5'/%3E%3Crect x='60' y='22' width='30' height='18' rx='2' fill='%23161a1b' stroke='%234a5355'/%3E%3Crect x='64' y='26' width='22' height='10' fill='%23545e60'/%3E%3Crect x='55' y='50' width='40' height='7' rx='3.5' fill='%23394143'/%3E%3C/svg%3E\")";
+
+// Status LEDs lit inside a few drawer label plates (tile = 150x104, plate at x64 y26, 22x10).
+// A few per wall, one green and two red, each blinking on its own rhythm.
+const LEDS = {
+  left: [
+    { col: 0, row: 5, c: "#3cf59b", dur: 3.4, delay: 0 },
+    { col: 1, row: 3, c: "#ff5d5d", dur: 2.6, delay: 1.1 },
+    { col: 2, row: 7, c: "#ff5d5d", dur: 4.1, delay: 2.2 },
+  ],
+  right: [
+    { col: 0, row: 4, c: "#ff5d5d", dur: 3.1, delay: 0.6 },
+    { col: 1, row: 6, c: "#3cf59b", dur: 3.8, delay: 1.7 },
+    { col: 2, row: 8, c: "#ff5d5d", dur: 2.9, delay: 2.8 },
+  ],
+} as const;
+
+function Led({ side, col, row, c, dur, delay }: { side: "left" | "right"; col: number; row: number; c: string; dur: number; delay: number }) {
+  return (
+    <span
+      className="absolute h-[10px] w-[22px] animate-led rounded-[1px]"
+      style={{
+        [side]: col * 150 + 64,
+        top: row * 104 + 26,
+        backgroundColor: c,
+        boxShadow: `0 0 6px ${c}, 0 0 16px ${c}, 0 0 34px ${c}88`,
+        animationDuration: `${dur}s`,
+        animationDelay: `${delay}s`,
+      }}
+    />
+  );
+}
 
 // Loose sheets of paper drifting in the corridor (pure CSS).
 const SHEETS = [
@@ -50,11 +81,19 @@ export default function Hero() {
         <div
           className="absolute -bottom-[10%] -top-[10%] left-0 w-[58%] origin-left [transform:rotateY(74deg)]"
           style={{ backgroundImage: DRAWER_TILE, backgroundSize: "150px 104px" }}
-        />
+        >
+          {LEDS.left.map((l, i) => (
+            <Led key={i} side="left" {...l} />
+          ))}
+        </div>
         <div
           className="absolute -bottom-[10%] -top-[10%] right-0 w-[58%] origin-right [transform:rotateY(-74deg)]"
-          style={{ backgroundImage: DRAWER_TILE, backgroundSize: "150px 104px" }}
-        />
+          style={{ backgroundImage: DRAWER_TILE, backgroundSize: "150px 104px", backgroundPosition: "right top" }}
+        >
+          {LEDS.right.map((l, i) => (
+            <Led key={i} side="right" {...l} />
+          ))}
+        </div>
         <div
           className="absolute -left-[20%] -right-[20%] bottom-0 h-[70%] origin-bottom [transform:rotateX(80deg)] [mask-image:linear-gradient(to_top,black_35%,transparent)]"
           style={{
@@ -141,13 +180,10 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
         >
-          <Link href={hero.primaryCta.href} className="btn-signal">
-            {hero.primaryCta.label}
-            <Arrow />
-          </Link>
-          <Link href={hero.secondaryCta.href} className="btn-ghost">
+          <ActionLink href={hero.primaryCta.href}>{hero.primaryCta.label}</ActionLink>
+          <ActionLink href={hero.secondaryCta.href} variant="outline">
             {hero.secondaryCta.label}
-          </Link>
+          </ActionLink>
         </motion.div>
       </motion.div>
 

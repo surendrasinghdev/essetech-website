@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { ActionLink } from "@/components/ui/Button";
 import { useEffect, useRef } from "react";
 import { cta } from "@/content/site";
 import { Reveal } from "@/components/ui/Reveal";
-import { Arrow } from "./Hero";
 
 /** Flowing particle "data ribbon" on canvas (the reference's particle wave, simplified for speed). */
 function ParticleWave({ className = "" }: { className?: string }) {
@@ -76,7 +75,15 @@ function ParticleWave({ className = "" }: { className?: string }) {
   return <canvas ref={ref} aria-hidden="true" className={className} />;
 }
 
-export default function CTA() {
+export default function CTA({
+  title = cta.title,
+  button = cta.button,
+  body,
+}: {
+  title?: readonly [string, string] | readonly string[];
+  button?: { label: string; href: string };
+  body?: string;
+}) {
   return (
     <section aria-labelledby="cta-title" className="relative bg-ink-950 px-3 pb-24 sm:px-5">
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-ink-850 to-ink-950">
@@ -85,15 +92,13 @@ export default function CTA() {
         <div className="relative flex min-h-[420px] flex-col justify-end gap-8 p-8 sm:p-14 md:flex-row md:items-end md:justify-between">
           <Reveal>
             <h2 id="cta-title" className="max-w-2xl font-display text-[clamp(1.7rem,3.4vw,2.6rem)] font-medium leading-[1.12] tracking-[-0.02em]">
-              <span className="text-white">{cta.title[0]}</span>{" "}
-              <span className="text-white/45">{cta.title[1]}</span>
+              <span className="text-white">{title[0]}</span>{" "}
+              {title[1] && <span className="text-white/45">{title[1]}</span>}
             </h2>
+            {body && <p className="mt-4 max-w-xl leading-relaxed text-mist">{body}</p>}
           </Reveal>
           <Reveal delay={0.15} className="shrink-0">
-            <Link href={cta.button.href} className="btn-signal">
-              {cta.button.label}
-              <Arrow />
-            </Link>
+            <ActionLink href={button.href}>{button.label}</ActionLink>
           </Reveal>
         </div>
       </div>

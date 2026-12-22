@@ -1,5 +1,3 @@
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
 import Marquee from "@/components/home/Marquee";
 import Stats from "@/components/home/Stats";
@@ -13,8 +11,6 @@ import CTA from "@/components/home/CTA";
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <main id="main">
         <Hero />
         <Marquee />
         <Stats />
@@ -24,8 +20,6 @@ export default function Home() {
         <Process />
         <Careers />
         <CTA />
-      </main>
-      <Footer />
     </>
   );
 }

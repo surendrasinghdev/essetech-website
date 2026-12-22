@@ -31,7 +31,7 @@ export default function Process() {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section aria-labelledby="process-title" className="relative bg-ink-950 py-28 sm:py-36">
+    <section aria-labelledby="process-title" className="relative bg-ink-950 py-20 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-[1fr_1.2fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <Reveal><p className="eyebrow">{workflow.eyebrow}</p></Reveal>
