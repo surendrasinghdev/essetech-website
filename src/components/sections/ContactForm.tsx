@@ -4,10 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { serviceList, site } from "@/content/site";
 import { BtnChip } from "@/components/ui/Button";
-
-// Static hosting has no server: set NEXT_PUBLIC_FORM_ENDPOINT (e.g. a Formspree form URL) at build
-// time to post submissions there. Without it, the form opens the visitor's email app, pre-filled.
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+import { sendEnquiry } from "@/lib/enquiry";
 
 const field =
   "peer w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 pb-2.5 pt-6 text-[15px] text-white outline-none transition-colors placeholder-shown:pt-4 placeholder:text-transparent focus:border-signal/60 focus:bg-signal/[0.04] user-invalid:border-alert/60";
@@ -27,29 +24,26 @@ function Field({ name, text, type = "text", required, autoComplete }: { name: st
 }
 
 export function ContactForm() {
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error" | "rate">("idle");
+
+  const [sentBy, setSentBy] = useState<"sent" | "mailto">("sent");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    if (data.get("company_website")) return; // honeypot
-    if (!ENDPOINT) {
-      const body = ["name", "email", "phone", "company", "service", "message"]
-        .map((k) => `${k[0].toUpperCase()}${k.slice(1)}: ${data.get(k) ?? ""}`)
-        .join("\n");
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Website enquiry: ${data.get("service") || "General"}`)}&body=${encodeURIComponent(body)}`;
-      setState("sent");
-      return;
-    }
+    const get = (k: string) => String(data.get(k) ?? "").trim();
     setState("sending");
-    try {
-      const res = await fetch(ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
+    const r = await sendEnquiry(
+      { name: get("name"), email: get("email"), phone: get("phone"), company: get("company"), service: get("service"), message: get("message"), source: "contact form" },
+      get("company_website"),
+    );
+    if (r === "sent" || r === "mailto") {
+      if (r === "sent") form.reset();
+      setSentBy(r);
       setState("sent");
-    } catch {
-      setState("error");
+    } else {
+      setState(r === "rate" ? "rate" : "error");
     }
   }
 
@@ -63,10 +57,10 @@ export function ContactForm() {
               <motion.circle cx="48" cy="48" r="44" fill="none" stroke="#3aa0d1" strokeWidth="2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9 }} style={{ rotate: -90, transformOrigin: "48px 48px" }} />
               <motion.path d="m30 49 12 12 25-26" fill="none" stroke="#8fd3f2" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, delay: 0.6 }} />
             </svg>
-            <h3 className="mt-6 font-display text-2xl font-medium">{ENDPOINT ? "Message received" : "Almost there"}</h3>
+            <h3 className="mt-6 font-display text-2xl font-medium">{sentBy === "sent" ? "Message received" : "Almost there"}</h3>
             <p className="mt-3 max-w-sm text-mist">
-              {ENDPOINT
-                ? "Thank you. A specialist will get back to you shortly."
+              {sentBy === "sent"
+                ? "Thank you. Our team will get back to you by email."
                 : `Your email app should open with your message ready to send to ${site.email}.`}
             </p>
             <button type="button" onClick={() => setState("idle")} className="mt-8 font-mono text-xs uppercase tracking-[0.16em] text-signal-soft hover:text-white">
@@ -110,9 +104,11 @@ export function ContactForm() {
                 <BtnChip />
               </button>
             </div>
-            {state === "error" && (
+            {(state === "error" || state === "rate") && (
               <p role="alert" className="text-sm text-alert sm:col-span-2">
-                Something went wrong. Please email us at {site.email} or call {site.phone}.
+                {state === "rate"
+                  ? `You've sent several messages in a short time. Please try again in a few minutes, or call us on ${site.phone}.`
+                  : `Something went wrong. Please email us at ${site.email} or call ${site.phone}.`}
               </p>
             )}
           </motion.form>

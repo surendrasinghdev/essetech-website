@@ -29,6 +29,8 @@ jobs:
         env:
           # Project sites live under /<repo-name>; a <user>.github.io repo or a custom domain needs no prefix.
           NEXT_PUBLIC_BASE_PATH: ${{ endsWith(github.event.repository.name, '.github.io') && '' || format('/{0}', github.event.repository.name) }}
+          # GitHub Pages cannot run PHP, so the preview's chat box and contact form open the email app.
+          NEXT_PUBLIC_FORM_ENDPOINT: ""
         run: npm run build
       - name: Publish to gh-pages branch
         working-directory: out
