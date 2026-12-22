@@ -20,6 +20,7 @@ export const site = {
 };
 
 export const nav = [
+  { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
   { label: "Services", href: "/services/" },
   { label: "Blog", href: "/blog/" },
@@ -121,11 +122,14 @@ export const about = {
     { value: 24, suffix: "/7", label: "Threat monitoring" },
   ],
   recognition: {
+    eyebrow: "Industry recognition",
     title: "Trusted, certified & industry aligned",
+    // Logos and captions as shown on the live homepage (logo files in public/partners/).
     items: [
-      { label: "SAM.gov registered", detail: "CAGE Code 16GQ9" },
-      { label: "PIEE", detail: "Procurement Integrated Enterprise Environment" },
-      { label: "Registration", detail: "532284" },
+      { label: "SAM.gov registered", detail: "CAGE Code 16GQ9", logo: "/partners/sam-gov.png", alt: "SAM.gov", w: 476, h: 106 },
+      { label: "PIEE", detail: "Procurement Integrated Enterprise Environment", logo: "/partners/piee.png", alt: "PIEE, Procurement Integrated Enterprise Environment", w: 320, h: 123 },
+      { label: "Registration", detail: "532284", logo: "/partners/naics.svg", alt: "NAICS", w: 592, h: 720 },
+      { label: "DISA", detail: "Defense Information Systems Agency", logo: "/partners/disa.png", alt: "Defense Information Systems Agency seal", w: 225, h: 225 },
     ],
   },
 };
@@ -201,7 +205,7 @@ export const careers = {
   eyebrow: "Build meaningful careers",
   title: "Build your career in cybersecurity",
   body: "Join a team of cybersecurity innovators protecting businesses against sophisticated digital threats. Work alongside experts in threat intelligence, incident response, cloud security and AI-driven defence.",
-  cta: { label: "View open positions", href: "/contact/" },
+  cta: { label: "View open positions", href: "/careers/" },
   areas: ["Threat intelligence", "Incident response", "Cloud security", "AI-driven defence"],
 };
 
@@ -220,6 +224,7 @@ export const footer = {
         { label: "About", href: "/about/" },
         { label: "Team", href: "/team/" },
         { label: "Blog", href: "/blog/" },
+        { label: "Careers", href: "/careers/" },
         { label: "Contact", href: "/contact/" },
       ],
     },

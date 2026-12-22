@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Counter } from "@/components/ui/Counter";
 import { ActionLink } from "@/components/ui/Button";
 import { ServiceVisual } from "@/components/visuals/ServiceVisual";
+import { Recognition } from "@/components/sections/Recognition";
 import CTA from "@/components/home/CTA";
 import { aboutPage as page } from "@/content/pages";
 import { about } from "@/content/site";
@@ -134,20 +135,10 @@ export default function AboutPage() {
             ))}
           </ol>
 
-          <Reveal delay={0.1}>
-            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-fog">{about.recognition.title}</p>
-              <ul className="flex flex-wrap gap-2">
-                {about.recognition.items.map((r) => (
-                  <li key={r.label} className="rounded-full border border-white/10 px-3.5 py-1.5 text-xs text-white/80">
-                    {r.label} <span className="ml-1 font-mono text-signal-soft">{r.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
         </div>
       </section>
+
+      <Recognition />
 
       <CTA title={["Ready to strengthen", "your security posture?"]} button={{ label: "Schedule a Consultation", href: "/contact/" }} />
     </>

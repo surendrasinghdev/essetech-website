@@ -81,25 +81,6 @@ export default function Stats() {
               </span>
             </motion.div>
           ))}
-          <motion.div
-            className="relative bg-ink-900 p-7 sm:col-span-2 sm:p-9"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            transition={{ duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog">{about.recognition.title}</dt>
-            <dd className="mt-5">
-              <ul className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
-                {about.recognition.items.map((r) => (
-                  <li key={r.label} className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                    <span className="text-sm font-medium text-white">{r.label}</span>
-                    <span className="font-mono text-xs text-signal-soft sm:text-right">{r.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </motion.div>
         </dl>
       </div>
     </section>

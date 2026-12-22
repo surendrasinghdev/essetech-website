@@ -11,7 +11,7 @@ const BS = "#8fd3f2";
 const INK = "#0c1117";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-export type PageVisualKind = "orbit" | "matrix" | "constellation" | "terminal" | "signal";
+export type PageVisualKind = "orbit" | "matrix" | "constellation" | "terminal" | "signal" | "scan";
 
 /** Large animated hero illustration for the inner pages. Pure SVG + motion. */
 export function PageVisual({ kind }: { kind: PageVisualKind }) {
@@ -186,6 +186,39 @@ export function PageVisual({ kind }: { kind: PageVisualKind }) {
             </text>
           ))}
           <rect x="64" y={146 + lines.length * 32 - 13} width="9" height="16" fill={BS} className="animate-blink" />
+        </motion.g>
+      </>,
+    );
+  }
+
+  if (kind === "scan") {
+    // Radar sweeping for open roles and finding none (Careers page)
+    const pings: [number, number, number][] = [[170, 160, 0.4], [350, 190, 1.6], [300, 320, 2.8], [190, 300, 3.6]];
+    return frame(
+      <>
+        <defs>
+          <linearGradient id={`${uid}-sweep`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor={B} stopOpacity="0" />
+            <stop offset="1" stopColor={B} stopOpacity=".45" />
+          </linearGradient>
+        </defs>
+        {[60, 105, 150, 190].map((r, i) => (
+          <motion.circle key={r} cx="260" cy="230" r={r} fill="none" stroke={B} strokeOpacity={0.35 - i * 0.06} strokeDasharray={i % 2 ? "3 7" : undefined} {...draw(i * 0.15, 1.6)} />
+        ))}
+        <path d="M70 230h380M260 40v380" stroke={B} strokeOpacity=".15" />
+        <g className={reduce ? undefined : "animate-spin-slow"} style={{ transformOrigin: "260px 230px", animationDuration: "5s" }}>
+          <path d="M260 230 L450 230 A190 190 0 0 0 394.4 95.6 Z" fill={`url(#${uid}-sweep)`} opacity=".7" />
+          <path d="M260 230 L450 230" stroke={BS} strokeWidth="1.5" />
+        </g>
+        {pings.map(([x, y, d], i) => (
+          <circle key={i} cx={x} cy={y} r="3" fill="#6d7986" style={reduce ? undefined : { animation: `led-soft 5s ease-in-out ${d}s infinite` }} opacity={reduce ? 0.4 : 0} />
+        ))}
+        <circle cx="260" cy="230" r="5" fill={BS} />
+        <motion.g {...pop(0.8)}>
+          <rect x="178" y="388" width="164" height="34" rx="17" fill={INK} stroke="#fff" strokeOpacity=".12" />
+          <text x="260" y="410" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="11" letterSpacing="2" fill={BS}>
+            0 OPEN ROLES
+          </text>
         </motion.g>
       </>,
     );

@@ -23,7 +23,7 @@ export default function TeamPage() {
         visual={<PageVisual kind="constellation" />}
       />
       <TeamSection />
-      <CTA title={["Build your career", "in cybersecurity."]} body={careers.body} button={{ label: "View open positions", href: "/contact/" }} />
+      <CTA title={["Build your career", "in cybersecurity."]} body={careers.body} button={careers.cta} />
     </>
   );
 }

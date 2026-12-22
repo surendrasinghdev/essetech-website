@@ -2,43 +2,28 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { team, type Member } from "@/content/team";
-import { mulberry32 } from "@/lib/random";
+import Image from "next/image";
+import { team, photoOf, type Member } from "@/content/team";
 import { Reveal } from "@/components/ui/Reveal";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-export const initials = (name: string) =>
-  name
-    .replace(/,.*$/, "")
-    .split(" ")
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
 
-const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-
-/** Generated monogram badge: arcs seeded from the name, initials in the centre. No photos needed. */
-export function Avatar({ name, size = 96 }: { name: string; size?: number }) {
-  const rand = mulberry32(hash(name));
-  const arcs = Array.from({ length: 3 }, (_, i) => {
-    const r = 44 - i * 7;
-    const len = 2 * Math.PI * r;
-    const seg = len * (0.25 + rand() * 0.45);
-    return { r, dash: `${seg.toFixed(1)} ${(len - seg).toFixed(1)}`, rot: Math.round(rand() * 360), dur: 10 + i * 6 };
-  });
+/** Member photo (from the live site) in a HUD frame; a scan line sweeps over it on hover. */
+export function Photo({ member, priority, className = "" }: { member: Member; priority?: boolean; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" className="shrink-0">
-      <circle cx="50" cy="50" r="49" fill="#0c1117" stroke="#3aa0d1" strokeOpacity=".25" />
-      {arcs.map((a, i) => (
-        <g key={i} className="animate-spin-slow [animation-play-state:paused] group-hover:[animation-play-state:running]" style={{ transformOrigin: "50px 50px", animationDuration: `${a.dur}s` }}>
-          <circle cx="50" cy="50" r={a.r} fill="none" stroke={i === 0 ? "#3aa0d1" : "#8fd3f2"} strokeOpacity={0.9 - i * 0.25} strokeWidth={i === 0 ? 2 : 1.2} strokeLinecap="round" strokeDasharray={a.dash} transform={`rotate(${a.rot} 50 50)`} />
-        </g>
-      ))}
-      <text x="50" y="57" textAnchor="middle" fontFamily="var(--font-grotesk)" fontWeight="600" fontSize="22" fill="#fff">
-        {initials(name)}
-      </text>
-    </svg>
+    <div className={`${/\babsolute\b/.test(className) ? "" : "relative"} overflow-hidden bg-ink-800 ${className}`}>
+      <Image
+        src={photoOf(member)}
+        alt={`Portrait of ${member.name.replace(/,.*$/, "")}`}
+        fill
+        priority={priority}
+        sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 90vw"
+        className="object-cover object-top grayscale-[35%] transition-[filter,transform] duration-700 ease-out-expo group-hover:scale-[1.04] group-hover:grayscale-0"
+      />
+      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/10 to-transparent" />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px -translate-y-2 bg-signal opacity-0 shadow-[0_0_16px_3px_rgb(58_160_209/0.6)] group-hover:animate-scan-y [--scan-distance:420px]" />
+    </div>
   );
 }
 
@@ -58,7 +43,7 @@ function BioDialog({ member, onClose }: { member: Member | null; onClose: () => 
       {member && (
         <div className="max-h-[80dvh] overflow-y-auto p-7 sm:p-10" data-lenis-prevent>
           <div className="group flex items-center gap-5">
-            <Avatar name={member.name} size={72} />
+            <Photo member={member} className="size-20 shrink-0 rounded-2xl ring-1 ring-white/10" />
             <div>
               <h2 id="bio-name" className="font-display text-2xl font-medium">{member.name}</h2>
               <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-signal-soft">{member.role}</p>
@@ -106,13 +91,12 @@ export function TeamSection() {
         <div className="mx-auto max-w-6xl px-5">
           <Reveal>
             <article className="group hud relative grid overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 lg:grid-cols-[0.9fr_1.4fr]">
-              <div className="relative flex flex-col items-center justify-center gap-6 border-b border-white/[0.06] p-10 lg:border-b-0 lg:border-r">
-                <div aria-hidden="true" className="grid-bg absolute inset-0 [mask-image:radial-gradient(circle,black,transparent_70%)]" />
-                <div className="relative">
-                  <span aria-hidden="true" className="absolute inset-0 rounded-full bg-signal/25 blur-3xl" />
-                  <div className="relative"><Avatar name={founder.name} size={190} /></div>
-                </div>
-                <p className="relative font-mono text-[10px] uppercase tracking-[0.24em] text-fog">Founder</p>
+              <div className="relative min-h-[420px] border-b border-white/[0.06] lg:border-b-0 lg:border-r">
+                <Photo member={founder} priority className="absolute inset-0" />
+                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,transparent_60%,rgb(10_14_19/0.6))] max-lg:hidden" />
+                <span className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white/15 bg-ink-950/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80 backdrop-blur">
+                  <span className="size-1.5 animate-pulse rounded-full bg-signal" /> Founder · EsseTech Secure
+                </span>
               </div>
               <div className="p-8 sm:p-12">
                 <p className="eyebrow">Founder</p>
@@ -158,11 +142,11 @@ export function TeamSection() {
                   type="button"
                   onClick={() => setActive(m)}
                   aria-haspopup="dialog"
-                  className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-b from-ink-800 to-ink-900 p-6 text-left transition-colors duration-500 hover:border-signal/40"
+                  className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-6 text-left transition-colors duration-500 hover:border-signal/40"
                 >
                   <span aria-hidden="true" className="absolute -right-12 -top-12 size-36 rounded-full bg-signal/0 blur-3xl transition-colors duration-700 group-hover:bg-signal/20" />
-                  <Avatar name={m.name} size={72} />
-                  <h3 className="mt-6 font-display text-lg font-medium text-white">{m.name}</h3>
+                  <Photo member={m} className="-mx-6 -mt-6 aspect-[4/5]" />
+                  <h3 className="-mt-6 relative font-display text-lg font-medium text-white">{m.name}</h3>
                   <p className="mt-1 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.14em] text-signal-soft">{m.role}</p>
                   <p className="mt-4 line-clamp-4 text-sm leading-relaxed text-mist">{m.bio[0]}</p>
                   <span className="mt-auto flex items-center justify-between pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-fog">

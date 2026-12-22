@@ -3,6 +3,10 @@
 
 export type Member = { name: string; role: string; bio: string[] };
 
+// Photos come from the live Team page, resized into public/team/<slug>.webp.
+const slug = (name: string) => name.replace(/,.*$/, "").replace(/\.$/, "").trim().toLowerCase().replace(/\s+/g, "-");
+export const photoOf = (m: Member) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/team/${slug(m.name)}.webp`;
+
 export const team: Member[] = [
   {
     "name": "James Olowo",

@@ -136,7 +136,7 @@ export default function Navbar() {
   };
 
   const norm = (p: string) => (p.endsWith("/") ? p : `${p}/`);
-  const isActive = (href: string) => norm(pathname).startsWith(href);
+  const isActive = (href: string) => (href === "/" ? norm(pathname) === "/" : norm(pathname).startsWith(href));
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">

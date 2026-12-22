@@ -27,7 +27,7 @@
   --animate-blink: blink 1.2s steps(2, start) infinite;
   --animate-float: float 7s ease-in-out infinite;
   --animate-dash: dash 1.6s linear infinite;
-  --animate-led: led 3s steps(1, end) infinite;
+  --animate-led-soft: led-soft 7s ease-in-out infinite;
   --animate-ecg: ecg 2.6s linear infinite;
   --animate-needle: needle 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   --animate-scan-y: scan-y 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
@@ -53,14 +53,9 @@
   @keyframes dash {
     to { stroke-dashoffset: -24; }
   }
-  @keyframes led {
-    0%, 100% { opacity: 0.9; }
-    6% { opacity: 0.15; }
-    12% { opacity: 1; }
-    18% { opacity: 0.2; }
-    24%, 70% { opacity: 1; }
-    78% { opacity: 0.12; }
-    90% { opacity: 0.9; }
+  @keyframes led-soft {
+    0%, 100% { opacity: 0; }
+    45%, 60% { opacity: 0.38; }
   }
   @keyframes ecg {
     to { stroke-dashoffset: -1; }
