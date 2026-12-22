@@ -1,0 +1,52 @@
+1:"$Sreact.fragment"
+2:"/essetech-website/_next/static/chunks/04s6d_zcwcdqa.js"
+3:"/essetech-website/_next/static/chunks/2jzamu8pvtxb-.js"
+4:"/essetech-website/_next/static/chunks/3is0zme4f-kex.js"
+5:"/essetech-website/_next/static/chunks/3vltah49wpk8-.js"
+6:"/essetech-website/_next/static/chunks/2n300whgqi4w8.js"
+7:"/essetech-website/_next/static/chunks/38n9dv-l4o61g.js"
+8:I[20032,["$2","$3","$4","$5","$6","$7"],"default"]
+9:I[3265,["$2","$3","$4","$5","$6","$7"],"default"]
+a:I[39756,["$2","$3","$4","$5","$6","$7"],"default"]
+b:I[37457,["$2","$3","$4","$5","$6","$7"],"default"]
+c:I[22016,["$2","$3","$4","$5","$6","$7"],""]
+d:I[58234,["$2","$3","$4","$5","$6","$7"],"default"]
+e:I[94485,["$2","$3","$4","$5","$6","$7"],"BackToTop"]
+f:I[70836,["$2","$3","$4","$5","$6","$7"],"ChatWidget"]
+16:"/essetech-website/_next/static/chunks/0xei6mtao62dj.js"
+17:"/essetech-website/_next/static/chunks/1v-f0av_284p-.js"
+18:I[82291,["$2","$3","$4","$5","$6","$7","$16","$17"],"default"]
+19:I[6002,["$2","$3","$4","$5","$6","$7","$16","$17"],"PageVisual"]
+1a:I[12751,["$2","$3","$4","$5","$6","$7","$16","$17"],"BlogFeed"]
+1b:I[4580,["$2","$3","$4","$5","$6","$7","$16","$17"],"default"]
+1c:I[97367,["$2","$3","$4","$5","$6","$7"],"OutletBoundary"]
+1d:"$Sreact.suspense"
+20:"ViewportBoundary"
+21:I[97367,["$2","$3","$4","$5","$6","$7"],"$20"]
+22:"MetadataBoundary"
+23:I[97367,["$2","$3","$4","$5","$6","$7"],"$22"]
+:HL["/essetech-website/_next/static/chunks/049bdic8w6woi.css","style"]
+11:X
+14:X
+14:C
+15:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$L18",null,{"eyebrow":"Insights & threat intelligence","title":["Latest cybersecurity","insights"],"subtitle":"Expert insights, emerging threat intelligence, industry best practices and practical security guidance to help you stay ahead of evolving digital threats.","cta":{"label":"Contact Us","href":"/contact/"},"crumbs":[{"label":"Blog"}],"visual":["$","$L19",null,{"kind":"terminal"}]}],["$","$L1a",null,{}],["$","$L1b",null,{}]],[["$","script","script-0",{"src":"/essetech-website/_next/static/chunks/0xei6mtao62dj.js","async":true}],["$","script","script-1",{"src":"/essetech-website/_next/static/chunks/1v-f0av_284p-.js","async":true}]],["$","$L1c",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]]}],"p":"$@1f","v":null,"s":"$11"}}]]
+12:[["children",{"s":"blog","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@13","v":"$14","s":"$11"},"c":"$Q15"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/essetech-website/_next/static/chunks/049bdic8w6woi.css","precedence":"next"}],["$","script","script-0",{"src":"/essetech-website/_next/static/chunks/04s6d_zcwcdqa.js","async":true}],["$","script","script-1",{"src":"/essetech-website/_next/static/chunks/2jzamu8pvtxb-.js","async":true}],["$","script","script-2",{"src":"/essetech-website/_next/static/chunks/3is0zme4f-kex.js","async":true}],["$","script","script-3",{"src":"/essetech-website/_next/static/chunks/3vltah49wpk8-.js","async":true}],["$","script","script-4",{"src":"/essetech-website/_next/static/chunks/2n300whgqi4w8.js","async":true}],["$","script","script-5",{"src":"/essetech-website/_next/static/chunks/38n9dv-l4o61g.js","async":true}]],["$","html",null,{"lang":"en","className":"MOT0tq_variable ClUHyG_variable Mp0dsa_variable antialiased","children":["$","body",null,{"className":"min-h-dvh overflow-x-clip","children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-signal focus:px-4 focus:py-2 focus:text-ink-950","children":"Skip to content"}],["$","$L8",null,{}],["$","$L9",null,{}],["$","main",null,{"id":"main","children":["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}],"notFound":[["$","section",null,{"className":"relative flex min-h-[80svh] items-center justify-center overflow-hidden bg-ink-950 px-5 pt-28 text-center","children":[["$","div",null,{"aria-hidden":"true","className":"grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"}],["$","div",null,{"className":"relative","children":[["$","p",null,{"className":"font-mono text-xs uppercase tracking-[0.3em] text-signal","children":"Error 404 · access denied"}],["$","h1",null,{"className":"mt-6 font-display text-[clamp(4rem,14vw,10rem)] font-semibold leading-none tracking-tighter text-white/90","children":"404"}],["$","p",null,{"className":"mx-auto mt-4 max-w-md text-mist","children":"This page could not be found. It may have moved, or the link may be out of date."}],["$","div",null,{"className":"mt-8 flex justify-center","children":["$","$Lc",null,{"className":"btn btn-primary","href":"/","children":[["$","span",null,{"children":"Back to home"}],["$","span",null,{"className":"btn-chip","aria-hidden":"true","children":[["$","svg",null,{"width":"16","height":"16","viewBox":"0 0 16 16","fill":"none","aria-hidden":"true","children":["$","path",null,{"d":"M3 8h10M9 4l4 4-4 4","stroke":"currentColor","strokeWidth":"1.7","strokeLinecap":"round","strokeLinejoin":"round"}]}],["$","svg",null,{"width":"16","height":"16","viewBox":"0 0 16 16","fill":"none","aria-hidden":"true","children":["$","path",null,{"d":"M3 8h10M9 4l4 4-4 4","stroke":"currentColor","strokeWidth":"1.7","strokeLinecap":"round","strokeLinejoin":"round"}]}]]}]]}]}]]}]]}],[]]}]}],["$","$Ld",null,{}],["$","div",null,{"className":"pointer-events-none fixed bottom-4 right-4 z-[70] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6","children":[["$","div",null,{"className":"mr-1","children":["$","$Le",null,{}]}],["$","div",null,{"className":"relative","children":["$","$Lf",null,{}]}]]}]]}]}]]}],"p":"$@10","v":null,"s":"$11"},"c":"$Q12"},"h":{"r":["$","$1","h",{"children":[null,["$","$L21",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#04070b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L23",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Blog | EsseTech Secure"}],["$","meta","1",{"name":"description","content":"Expert insights, emerging threat intelligence, industry best practices and practical security guidance to help you stay ahead of evolving digital threats."}],["$","meta","2",{"property":"og:title","content":"EsseTech Secure | Where Technology Meets Trusted Security"}],["$","meta","3",{"property":"og:description","content":"EsseTech Secure delivers enterprise-grade cybersecurity: managed detection & response, SOC monitoring, cloud security, incident response and vulnerability assessments that keep your business secure 24/7."}],"$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b"]}]}],null]}],"$L2c"]}],"p":"$@2d","v":null,"s":"$11"}},"u":"$@2e","b":"nAKBtO4MiHlluOZpXkI0R"}
+2f:I[27201,["$2","$3","$4","$5","$6","$7"],"IconMark"]
+1e:null
+24:["$","meta","4",{"property":"og:url","content":"https://essetech-secure.tech/"}]
+25:["$","meta","5",{"property":"og:site_name","content":"EsseTech Secure"}]
+26:["$","meta","6",{"property":"og:type","content":"website"}]
+27:["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}]
+28:["$","meta","8",{"name":"twitter:title","content":"EsseTech Secure | Where Technology Meets Trusted Security"}]
+29:["$","meta","9",{"name":"twitter:description","content":"EsseTech Secure delivers enterprise-grade cybersecurity: managed detection & response, SOC monitoring, cloud security, incident response and vulnerability assessments that keep your business secure 24/7."}]
+2a:["$","link","10",{"rel":"icon","href":"/essetech-website/icon.svg?icon.3frs9rdpeqi94.svg","sizes":"any","type":"image/svg+xml"}]
+2b:["$","$L2f","11",{}]
+2c:["$","meta",null,{"name":"next-size-adjust","content":""}]
+11:300
+2e:true
+11:C
+13:"$undefined"
+10:"$undefined"
+2d:"$undefined"
+1f:"$undefined"
