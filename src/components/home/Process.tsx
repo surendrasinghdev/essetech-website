@@ -10,7 +10,7 @@ function Step({ i, title, body }: { i: number; title: string; body: string }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "start 45%"] });
   const opacity = useTransform(scrollYProgress, [0, 1], [0.25, 1]);
   const x = useTransform(scrollYProgress, [0, 1], [24, 0]);
-  const dot = useTransform(scrollYProgress, [0.6, 1], ["#26302d", "#3cf59b"]);
+  const dot = useTransform(scrollYProgress, [0.6, 1], ["#26303a", "#3aa0d1"]);
 
   return (
     <motion.li ref={ref} style={{ opacity, x }} className="relative pb-16 pl-12 last:pb-0 sm:pl-16">
@@ -51,7 +51,7 @@ export default function Process() {
           <motion.span
             aria-hidden="true"
             style={{ scaleY: progress }}
-            className="absolute -left-px top-0 h-full w-px origin-top bg-gradient-to-b from-signal via-signal to-cyan shadow-[0_0_12px_#3cf59b]"
+            className="absolute -left-px top-0 h-full w-px origin-top bg-gradient-to-b from-signal via-signal to-cyan shadow-[0_0_12px_#3aa0d1]"
           />
           {workflow.steps.map((s, i) => (
             <Step key={s.title} i={i} title={s.title} body={s.body} />

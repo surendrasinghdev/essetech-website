@@ -38,7 +38,7 @@ export default function Navbar() {
         }`}
       >
         <Link href="/" aria-label="Home" className="shrink-0">
-          <Logo />
+          <Logo className="h-7 w-auto sm:h-8" />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">

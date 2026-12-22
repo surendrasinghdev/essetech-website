@@ -9,7 +9,7 @@ import { useEffect, useRef } from "react";
  */
 export default function BinaryField({
   className = "",
-  color = "60, 245, 155",
+  color = "58, 160, 209",
   density = 18,
 }: {
   className?: string;

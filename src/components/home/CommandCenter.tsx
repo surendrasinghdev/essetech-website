@@ -55,7 +55,7 @@ export default function CommandCenter() {
           <motion.div aria-hidden="true" style={{ opacity: glow }} className="absolute inset-x-[10%] -bottom-10 top-1/3 rounded-full bg-signal/20 blur-[100px]" />
           <motion.div
             style={reduce ? undefined : { rotateX, scale, y, transformOrigin: "50% 0%" }}
-            className="relative overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-b from-[#121a18] to-ink-900 shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9)]"
+            className="relative overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-b from-[#121a22] to-ink-900 shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9)]"
             role="img"
             aria-label="Illustration of a security operations dashboard"
           >
@@ -71,7 +71,7 @@ export default function CommandCenter() {
                 CVE-2026<span className="animate-blink text-signal">|</span>
               </div>
               <span className="ml-auto flex items-center gap-2 rounded-full border border-signal/30 bg-signal/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-signal">
-                <span className="size-1.5 rounded-full bg-signal shadow-[0_0_6px_#3cf59b]" /> Live
+                <span className="size-1.5 rounded-full bg-signal shadow-[0_0_6px_#3aa0d1]" /> Live
               </span>
             </div>
 
@@ -113,10 +113,10 @@ export default function CommandCenter() {
                     <rect width="400" height="260" fill="url(#cc-dots)" />
                     {NODES.slice(1).map(([x, yy], i) => (
                       <g key={i}>
-                        <path id={`cc-edge-${i}`} d={`M ${x} ${yy} L ${NODES[0][0]} ${NODES[0][1]}`} stroke="#3cf59b" strokeOpacity=".3" />
-                        <circle cx={x} cy={yy} r="5" fill="#0c1210" stroke={i === 1 ? "#ff5d5d" : "#3cf59b"} />
+                        <path id={`cc-edge-${i}`} d={`M ${x} ${yy} L ${NODES[0][0]} ${NODES[0][1]}`} stroke="#3aa0d1" strokeOpacity=".3" />
+                        <circle cx={x} cy={yy} r="5" fill="#0c1117" stroke={i === 1 ? "#ff5d5d" : "#3aa0d1"} />
                         {!reduce && (
-                          <circle r="2.5" fill={i === 1 ? "#ff5d5d" : "#b6ffd9"}>
+                          <circle r="2.5" fill={i === 1 ? "#ff5d5d" : "#bfe6f8"}>
                             <animateMotion dur={`${1.8 + i * 0.3}s`} repeatCount="indefinite">
                               <mpath href={`#cc-edge-${i}`} />
                             </animateMotion>
@@ -124,8 +124,8 @@ export default function CommandCenter() {
                         )}
                       </g>
                     ))}
-                    <circle cx={NODES[0][0]} cy={NODES[0][1]} r="16" fill="#3cf59b" fillOpacity=".15" stroke="#3cf59b" />
-                    <path d="M200 111 205 114v4c0 3-2 5-5 6.5-3-1.5-5-3.5-5-6.5v-4Z" fill="#3cf59b" />
+                    <circle cx={NODES[0][0]} cy={NODES[0][1]} r="16" fill="#3aa0d1" fillOpacity=".15" stroke="#3aa0d1" />
+                    <path d="M200 111 205 114v4c0 3-2 5-5 6.5-3-1.5-5-3.5-5-6.5v-4Z" fill="#3aa0d1" />
                   </svg>
                 </div>
 
@@ -136,12 +136,12 @@ export default function CommandCenter() {
                     <svg viewBox="0 0 400 160" className="mt-2 w-full" preserveAspectRatio="none">
                       <defs>
                         <linearGradient id="cc-area" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0" stopColor="#3cf59b" stopOpacity=".45" />
-                          <stop offset="1" stopColor="#3cf59b" stopOpacity="0" />
+                          <stop offset="0" stopColor="#3aa0d1" stopOpacity=".45" />
+                          <stop offset="1" stopColor="#3aa0d1" stopOpacity="0" />
                         </linearGradient>
                       </defs>
                       <motion.path d={AREA} fill="url(#cc-area)" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.6 }} />
-                      <motion.path d={LINE} fill="none" stroke="#3cf59b" strokeWidth="2" initial={{ pathLength: reduce ? 1 : 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }} />
+                      <motion.path d={LINE} fill="none" stroke="#3aa0d1" strokeWidth="2" initial={{ pathLength: reduce ? 1 : 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }} />
                     </svg>
                   </div>
                   <ul className="space-y-2 rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">

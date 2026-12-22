@@ -11,7 +11,7 @@ export default function Marquee() {
             <li key={i} aria-hidden={i >= capabilities.length} className="flex items-center gap-10 whitespace-nowrap font-display text-lg text-white/60 sm:text-xl">
               {c}
               <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                <path d="M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z" fill="#3cf59b" />
+                <path d="M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z" fill="#3aa0d1" />
               </svg>
             </li>
           ))}

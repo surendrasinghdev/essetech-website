@@ -17,12 +17,12 @@ function LayerVisual({ kind }: { kind: Visual }) {
     return (
       <svg viewBox="0 0 260 190" className={common} aria-hidden="true">
         {edges.map(([a, b], i) => (
-          <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke="#3cf59b" strokeOpacity=".35" strokeDasharray="3 4" className="animate-dash" />
+          <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke="#3aa0d1" strokeOpacity=".35" strokeDasharray="3 4" className="animate-dash" />
         ))}
         {nodes.map(([x, y], i) => (
           <g key={i}>
-            <circle cx={x} cy={y} r={i === 2 ? 7 : 4} fill={i === 2 ? "#3cf59b" : "#0c1210"} stroke="#3cf59b" />
-            {i === 2 && <circle cx={x} cy={y} r={7} fill="none" stroke="#3cf59b" className="animate-pulse-ring" style={{ transformBox: "fill-box", transformOrigin: "center" }} />}
+            <circle cx={x} cy={y} r={i === 2 ? 7 : 4} fill={i === 2 ? "#3aa0d1" : "#0c1117"} stroke="#3aa0d1" />
+            {i === 2 && <circle cx={x} cy={y} r={7} fill="none" stroke="#3aa0d1" className="animate-pulse-ring" style={{ transformBox: "fill-box", transformOrigin: "center" }} />}
           </g>
         ))}
       </svg>
@@ -36,7 +36,7 @@ function LayerVisual({ kind }: { kind: Visual }) {
             key={i}
             d={`M ${10} ${150 - i * 12} C 70 ${110 - i * 14}, 120 ${160 - i * 10}, 180 ${120 - i * 13} S 250 ${110 - i * 11}, 255 ${100 - i * 12}`}
             fill="none"
-            stroke="#2ee6d6"
+            stroke="#0097cd"
             strokeOpacity={0.12 + i * 0.07}
             className="transition-transform duration-1000 ease-out-expo group-hover:-translate-y-2"
             style={{ transitionDelay: `${i * 40}ms` }}
@@ -55,7 +55,7 @@ function LayerVisual({ kind }: { kind: Visual }) {
               key={i}
               d={`M ${130 - r} 120 A ${r} ${r * 1.15} 0 0 1 ${130 + r} 120`}
               fill="none"
-              stroke="#3cf59b"
+              stroke="#3aa0d1"
               strokeOpacity={0.75 - i * 0.07}
               strokeDasharray={i % 2 ? "18 6" : "40 8 6 8"}
               strokeLinecap="round"
@@ -72,20 +72,20 @@ function LayerVisual({ kind }: { kind: Visual }) {
     <svg viewBox="0 0 260 190" className={common} aria-hidden="true">
       <defs>
         <radialGradient id="radar-g">
-          <stop offset="0" stopColor="#3cf59b" stopOpacity=".5" />
-          <stop offset="1" stopColor="#3cf59b" stopOpacity="0" />
+          <stop offset="0" stopColor="#3aa0d1" stopOpacity=".5" />
+          <stop offset="1" stopColor="#3aa0d1" stopOpacity="0" />
         </radialGradient>
       </defs>
       {[25, 50, 75].map((r) => (
-        <circle key={r} cx="130" cy="95" r={r} fill="none" stroke="#3cf59b" strokeOpacity=".22" />
+        <circle key={r} cx="130" cy="95" r={r} fill="none" stroke="#3aa0d1" strokeOpacity=".22" />
       ))}
-      <path d="M130 20v150M55 95h150" stroke="#3cf59b" strokeOpacity=".15" />
+      <path d="M130 20v150M55 95h150" stroke="#3aa0d1" strokeOpacity=".15" />
       <g className="animate-spin" style={{ transformOrigin: "130px 95px", animationDuration: "4s" }}>
         <path d="M130 95 L130 20 A75 75 0 0 1 195 57 Z" fill="url(#radar-g)" />
       </g>
       <circle cx="168" cy="70" r="3.5" fill="#ff5d5d" />
       <circle cx="168" cy="70" r="3.5" fill="none" stroke="#ff5d5d" className="animate-pulse-ring" style={{ transformBox: "fill-box", transformOrigin: "center" }} />
-      <circle cx="100" cy="125" r="2.5" fill="#3cf59b" />
+      <circle cx="100" cy="125" r="2.5" fill="#3aa0d1" />
     </svg>
   );
 }
@@ -121,7 +121,7 @@ export default function Layers() {
               className="bg-ink-900"
             >
               <Link href="/services/" className="group flex h-full flex-col">
-                <div className="relative aspect-[26/19] overflow-hidden border-b border-white/[0.06] bg-[radial-gradient(ellipse_at_50%_60%,rgb(60_245_155/0.08),transparent_70%)]">
+                <div className="relative aspect-[26/19] overflow-hidden border-b border-white/[0.06] bg-[radial-gradient(ellipse_at_50%_60%,rgb(58_160_209/0.08),transparent_70%)]">
                   <LayerVisual kind={item.visual} />
                   <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.2em] text-fog">Layer {item.n}</span>
                 </div>

@@ -77,25 +77,25 @@ export default function VaultCabinet({ tags }: { tags: readonly string[] }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="relative h-full w-full overflow-visible" role="img" aria-label="Animated secure vault cabinet">
         <defs>
           <linearGradient id="vc-drawer" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#3cf59b" stopOpacity=".42" />
-            <stop offset="1" stopColor="#11c46a" stopOpacity=".26" />
+            <stop offset="0" stopColor="#3aa0d1" stopOpacity=".42" />
+            <stop offset="1" stopColor="#0097cd" stopOpacity=".26" />
           </linearGradient>
           <linearGradient id="vc-top" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stopColor="#8dffc5" stopOpacity=".55" />
-            <stop offset="1" stopColor="#3cf59b" stopOpacity=".08" />
+            <stop offset="0" stopColor="#8fd3f2" stopOpacity=".55" />
+            <stop offset="1" stopColor="#3aa0d1" stopOpacity=".08" />
           </linearGradient>
           <linearGradient id="vc-rail" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#3cf59b" stopOpacity=".15" />
-            <stop offset=".5" stopColor="#3cf59b" stopOpacity=".45" />
-            <stop offset="1" stopColor="#3cf59b" stopOpacity=".15" />
+            <stop offset="0" stopColor="#3aa0d1" stopOpacity=".15" />
+            <stop offset=".5" stopColor="#3aa0d1" stopOpacity=".45" />
+            <stop offset="1" stopColor="#3aa0d1" stopOpacity=".15" />
           </linearGradient>
           <linearGradient id="vc-beam" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#c8ffe3" stopOpacity="0" />
-            <stop offset=".85" stopColor="#c8ffe3" stopOpacity=".55" />
+            <stop offset="0" stopColor="#cdebf9" stopOpacity="0" />
+            <stop offset=".85" stopColor="#cdebf9" stopOpacity=".55" />
             <stop offset="1" stopColor="#ffffff" stopOpacity=".95" />
           </linearGradient>
           <pattern id="vc-lines" width="4" height="3" patternUnits="userSpaceOnUse">
-            <rect width="4" height="1" fill="#b6ffd9" fillOpacity=".22" />
+            <rect width="4" height="1" fill="#bfe6f8" fillOpacity=".22" />
           </pattern>
           <filter id="vc-glow" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="5" result="b" />
@@ -138,7 +138,7 @@ export default function VaultCabinet({ tags }: { tags: readonly string[] }) {
           cy={598}
           rx={170}
           ry={16}
-          fill="#3cf59b"
+          fill="#3aa0d1"
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.28 }}
           transition={{ duration: dur(1), delay: t0 + 1.4 }}
@@ -146,7 +146,7 @@ export default function VaultCabinet({ tags }: { tags: readonly string[] }) {
         />
 
         {/* ---- frame: posts, cap and base ---- */}
-        <g stroke="#3cf59b" strokeWidth="1.4" fill="none" filter="url(#vc-glow)">
+        <g stroke="#3aa0d1" strokeWidth="1.4" fill="none" filter="url(#vc-glow)">
           {[
             `M ${X0 - 14} 596 V 52 H ${X0}`,
             `M ${X1 + 14} 596 V 52 H ${X1}`,
@@ -169,7 +169,7 @@ export default function VaultCabinet({ tags }: { tags: readonly string[] }) {
           <rect x={X1} y={66} width={14} height={530} fill="url(#vc-rail)" />
           {/* rack screw marks on the posts */}
           {Array.from({ length: 26 }, (_, k) => (
-            <g key={k} fill="#8dffc5" fillOpacity=".5">
+            <g key={k} fill="#8fd3f2" fillOpacity=".5">
               <rect x={X0 - 9} y={74 + k * 20} width={4} height={2} />
               <rect x={X1 + 5} y={74 + k * 20} width={4} height={2} />
             </g>
@@ -196,11 +196,11 @@ export default function VaultCabinet({ tags }: { tags: readonly string[] }) {
                 transition={{ duration: 0.7, ease: EASE }}
                 style={{ transformOrigin: `400px ${y + DH / 2}px`, transformBox: "view-box" }}
               >
-                <rect x={DX} y={y} width={DW} height={DH} rx={3} fill="url(#vc-drawer)" stroke="#3cf59b" strokeOpacity=".9" />
+                <rect x={DX} y={y} width={DW} height={DH} rx={3} fill="url(#vc-drawer)" stroke="#3aa0d1" strokeOpacity=".9" />
                 <rect x={DX} y={y} width={DW} height={DH} rx={3} fill="url(#vc-lines)" />
-                <rect x={DX + 8} y={y + 8} width={DW - 16} height={DH - 16} rx={2} fill="none" stroke="#b6ffd9" strokeOpacity=".35" strokeWidth=".8" />
+                <rect x={DX + 8} y={y + 8} width={DW - 16} height={DH - 16} rx={2} fill="none" stroke="#bfe6f8" strokeOpacity=".35" strokeWidth=".8" />
                 {/* binary readouts */}
-                <g fontFamily="ui-monospace, monospace" fontSize="7.5" fill="#d6ffe9" fillOpacity=".75">
+                <g fontFamily="ui-monospace, monospace" fontSize="7.5" fill="#dcf1fb" fillOpacity=".75">
                   <text x={DX + 14} y={y + 22}>{bits[i][0]}</text>
                   <text x={DX + 14} y={y + 32}>{bits[i][1]}</text>
                   <text x={DX + DW - 14} y={y + DH - 22} textAnchor="end">{bits[i][2]}</text>
@@ -213,20 +213,20 @@ export default function VaultCabinet({ tags }: { tags: readonly string[] }) {
                   transition={{ duration: dur(0.4), delay: t0 + 1.3 + i * 0.16 }}
                   filter="url(#vc-glow)"
                 >
-                  <rect x={376} y={y + DH / 2 - 10} width={48} height={20} rx={2} fill="#3cf59b" fillOpacity=".25" stroke="#8dffc5" />
+                  <rect x={376} y={y + DH / 2 - 10} width={48} height={20} rx={2} fill="#3aa0d1" fillOpacity=".25" stroke="#8fd3f2" />
                   <motion.rect
                     x={382}
                     y={y + DH / 2 - 5}
                     width={36}
                     height={10}
                     rx={1}
-                    fill="#b6ffd9"
+                    fill="#bfe6f8"
                     animate={{ fillOpacity: isOpen ? 1 : 0.7 }}
                     transition={{ duration: 0.4 }}
                   />
                 </motion.g>
                 {/* activity LED */}
-                <circle cx={DX + DW - 12} cy={y + 12} r={2} fill={isOpen ? "#ffffff" : "#3cf59b"} />
+                <circle cx={DX + DW - 12} cy={y + 12} r={2} fill={isOpen ? "#ffffff" : "#3aa0d1"} />
               </motion.g>
             </g>
           );
@@ -256,10 +256,10 @@ export default function VaultCabinet({ tags }: { tags: readonly string[] }) {
               animate={{ opacity: 1 }}
               transition={{ duration: dur(0.6), delay: t0 + 2.1 + i * 0.12 }}
             >
-              <use href={`#vc-wire-${i}`} fill="none" stroke="#3cf59b" strokeOpacity=".7" strokeDasharray="3 5" className="animate-dash" />
-              <circle cx={a.side === "left" ? X0 : X1} cy={a.side === "left" ? a.y + 14 : a.y - 14} r={2.5} fill="#8dffc5" />
+              <use href={`#vc-wire-${i}`} fill="none" stroke="#3aa0d1" strokeOpacity=".7" strokeDasharray="3 5" className="animate-dash" />
+              <circle cx={a.side === "left" ? X0 : X1} cy={a.side === "left" ? a.y + 14 : a.y - 14} r={2.5} fill="#8fd3f2" />
               {!reduce && (
-                <rect width="5" height="5" x="-2.5" y="-2.5" fill="#d6ffe9" filter="url(#vc-glow)">
+                <rect width="5" height="5" x="-2.5" y="-2.5" fill="#dcf1fb" filter="url(#vc-glow)">
                   <animateMotion dur={`${2.2 + i * 0.35}s`} repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear">
                     <mpath href={`#vc-wire-${i}`} />
                   </animateMotion>
@@ -287,7 +287,7 @@ export default function VaultCabinet({ tags }: { tags: readonly string[] }) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: t0 + 2.2 + i * 0.12, ease: EASE }}
             >
-              <span className="mr-2 inline-block size-1.5 rounded-full bg-signal align-middle shadow-[0_0_8px_#3cf59b]" />
+              <span className="mr-2 inline-block size-1.5 rounded-full bg-signal align-middle shadow-[0_0_8px_#3aa0d1]" />
               {tags[i]}
             </motion.li>
           );

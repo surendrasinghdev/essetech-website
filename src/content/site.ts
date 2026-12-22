@@ -9,8 +9,9 @@
  */
 
 export const site = {
-  name: "EsseTech", // TODO(content): confirm exact brand spelling
-  tagline: "Secure", // TODO(content)
+  name: "EsseTech Secure",
+  shortName: "EsseTech",
+  tagline: "Where Technology Meets Trusted Security",
   url: "https://essetech-secure.tech",
   description:
     "EsseTech protects businesses with proactive cybersecurity: assessment, monitoring and response, built around your infrastructure.", // TODO(content)

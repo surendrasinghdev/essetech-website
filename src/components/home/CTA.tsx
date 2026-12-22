@@ -43,7 +43,7 @@ function ParticleWave({ className = "" }: { className?: string }) {
             Math.sin(u * 6 + t * 0.6 + r * 0.25) * h * 0.08 +
             Math.sin(u * 13 - t * 0.9 + r * 0.6) * h * 0.025 * (1 - rowT);
           const a = (0.12 + 0.55 * Math.sin(u * Math.PI) * (1 - rowT * 0.7)) * (r % 3 === 0 ? 1 : 0.55);
-          ctx.fillStyle = `rgba(${r % 5 === 0 ? "60,245,155" : "220,235,230"},${a})`;
+          ctx.fillStyle = `rgba(${r % 5 === 0 ? "58,160,209" : "220,235,230"},${a})`;
           const s = r % 5 === 0 ? 1.6 : 1.1;
           ctx.fillRect(x, y, s, s);
         }
@@ -81,7 +81,7 @@ export default function CTA() {
     <section aria-labelledby="cta-title" className="relative bg-ink-950 px-3 pb-24 sm:px-5">
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-ink-850 to-ink-950">
         <ParticleWave className="absolute inset-0 h-full w-full" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_20%_80%,rgb(4_7_6/0.9),transparent)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_20%_80%,rgb(4_7_11/0.9),transparent)]" />
         <div className="relative flex min-h-[420px] flex-col justify-end gap-8 p-8 sm:p-14 md:flex-row md:items-end md:justify-between">
           <Reveal>
             <h2 id="cta-title" className="max-w-2xl font-display text-[clamp(1.7rem,3.4vw,2.6rem)] font-medium leading-[1.12] tracking-[-0.02em]">

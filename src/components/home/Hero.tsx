@@ -59,12 +59,12 @@ export default function Hero() {
           className="absolute -left-[20%] -right-[20%] bottom-0 h-[70%] origin-bottom [transform:rotateX(80deg)] [mask-image:linear-gradient(to_top,black_35%,transparent)]"
           style={{
             background:
-              "repeating-linear-gradient(90deg, transparent 0 139px, rgb(255 255 255 / .05) 139px 140px), repeating-linear-gradient(0deg, transparent 0 139px, rgb(255 255 255 / .05) 139px 140px), linear-gradient(to top, #1a2120, #080b0a)",
+              "repeating-linear-gradient(90deg, transparent 0 139px, rgb(255 255 255 / .05) 139px 140px), repeating-linear-gradient(0deg, transparent 0 139px, rgb(255 255 255 / .05) 139px 140px), linear-gradient(to top, #1a2129, #080b0f)",
           }}
         />
         {/* depth fog: darken the vanishing point and the outer edges */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_32%_45%_at_50%_42%,#040706_30%,transparent_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,transparent_40%,#040706_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_32%_45%_at_50%_42%,#04070b_30%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,transparent_40%,#04070b_100%)]" />
         <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ink-950 to-transparent" />
       </motion.div>
 

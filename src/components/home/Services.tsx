@@ -62,7 +62,7 @@ export default function Services() {
                   {selected && (
                     <motion.span
                       layoutId={`${uid}-pill`}
-                      className="absolute inset-0 rounded-full bg-signal shadow-[0_0_24px_-4px_#3cf59b]"
+                      className="absolute inset-0 rounded-full bg-signal shadow-[0_0_24px_-4px_#3aa0d1]"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}
