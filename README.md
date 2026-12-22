@@ -26,7 +26,7 @@ The finished site is written to `out/`.
 
 ## Content
 
-All homepage copy lives in `src/content/site.ts`. Strings marked `TODO(content)` are placeholders to replace with the client's real copy.
+All homepage copy lives in `src/content/site.ts`, based on the live site (essetech-secure.tech).
 
 ## Structure
 
