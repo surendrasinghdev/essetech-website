@@ -94,7 +94,7 @@ export default function Footer() {
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="grid gap-10 rounded-3xl border border-white/[0.07] bg-white/[0.02] p-7 sm:p-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.7fr_1.4fr_1.1fr]">
           <div>
-            <Logo variant="full" className="h-14 w-auto" />
+            <Logo variant="full" className="h-auto w-full max-w-[15rem] sm:max-w-[18rem]" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist">{footer.blurb}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {about.recognition.items.slice(0, 2).map((r) => (
@@ -107,11 +107,11 @@ export default function Footer() {
 
           <nav aria-label="Company">
             <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog">{company.title}</h3>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-1">
               {company.links.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="group inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-white">
-                    <span className="h-px w-0 bg-signal transition-all duration-300 group-hover:w-3" />
+                  <Link href={l.href} className="group inline-flex items-center text-sm text-white/75 transition hover:text-white">
+                    <span className="h-px w-0 bg-signal transition-all duration-300 group-hover:mr-2 group-hover:w-3" />
                     {l.label}
                   </Link>
                 </li>
@@ -124,8 +124,8 @@ export default function Footer() {
             <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-1">
               {services.links.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="group inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-white">
-                    <span className="h-px w-0 bg-signal transition-all duration-300 group-hover:w-3" />
+                  <Link href={l.href} className="group inline-flex items-center text-sm text-white/75 transition hover:text-white">
+                    <span className="h-px w-0 bg-signal transition-all duration-300 group-hover:mr-2 group-hover:w-3" />
                     {l.label}
                   </Link>
                 </li>

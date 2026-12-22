@@ -25,7 +25,7 @@ export default function Careers() {
               </li>
             ))}
           </ul>
-          <ActionLink href={careers.cta.href} variant="outline">{careers.cta.label}</ActionLink>
+          <ActionLink href={careers.cta.href} variant="outline" className="self-start md:self-end">{careers.cta.label}</ActionLink>
         </Reveal>
       </div>
     </section>
