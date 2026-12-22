@@ -20,6 +20,9 @@ const SERVICES = [
     'Identity & Access Management', 'Data Protection', 'Vulnerability Assessments',
     'Cyber Risk Assessments', 'Other / not sure',
 ];
+// Other sites allowed to post here, e.g. the GitHub Pages preview while testing.
+// The site's own domain is always allowed.
+const ALLOWED_ORIGINS = ['https://surendrasinghdev.github.io'];
 const RATE_LIMIT = 5;      // messages ...
 const RATE_WINDOW = 600;   // ... per 10 minutes per visitor
 
@@ -39,16 +42,27 @@ function line(string $key, int $max): string {
     return mb_substr($v, 0, $max);
 }
 
+// Only accept posts from this website's own pages (and the allowed origins above).
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$sameHost = $origin !== '' && parse_url($origin, PHP_URL_HOST) === parse_url('//' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
+if (in_array($origin, ALLOWED_ORIGINS, true)) {
+    header("Access-Control-Allow-Origin: $origin");
+    header('Access-Control-Allow-Methods: POST');
+    header('Access-Control-Allow-Headers: Accept, Content-Type');
+    header('Vary: Origin');
+}
+if ($origin !== '' && !$sameHost && !in_array($origin, ALLOWED_ORIGINS, true)) {
+    reply(403, ['ok' => false, 'error' => 'origin']);
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    reply(204, []);
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     reply(405, ['ok' => false, 'error' => 'method']);
 }
 
-// Only accept posts from this website's own pages.
-$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== parse_url('//' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) {
-    reply(403, ['ok' => false, 'error' => 'origin']);
-}
 
 // Honeypot: a hidden field people never fill in. Pretend success to bots.
 if (trim((string)($_POST['company_website'] ?? '')) !== '') {
