@@ -12,6 +12,39 @@ import { ServiceVisual } from "@/components/visuals/ServiceVisual";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+/** Line icons for the mobile menu, keyed by page. */
+const NAV_ICON_PATHS: Record<string, string> = {
+  "/": "M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9",
+  "/about/": "M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Zm0 6v.01M12 12v4",
+  "/services/": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  "/blog/": "M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h4",
+  "/team/": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5",
+  "/contact/": "M3 6h18v12H3zM3 7l9 6 9-6",
+};
+
+function NavIcon({ href, active }: { href: string; active: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid size-9 shrink-0 place-items-center rounded-xl border transition-colors ${
+        active ? "border-signal/60 bg-signal/15 text-signal-soft" : "border-white/10 bg-white/[0.03] text-signal group-hover:border-signal/40"
+      }`}
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d={NAV_ICON_PATHS[href] ?? NAV_ICON_PATHS["/"]} />
+      </svg>
+    </span>
+  );
+}
+
+function ArrowRight() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="text-fog transition-transform group-hover:translate-x-0.5 group-hover:text-signal">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function Chevron({ open }: { open: boolean }) {
   return (
     <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}>
@@ -103,6 +136,11 @@ export default function Navbar() {
   const [mobileServices, setMobileServices] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
+  // Let other fixed UI (the chat hint) step aside while the mobile menu is open.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-menu-open", open);
+    return () => document.documentElement.removeAttribute("data-menu-open");
+  }, [open]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -229,12 +267,11 @@ export default function Navbar() {
                         type="button"
                         aria-expanded={mobileServices}
                         onClick={() => setMobileServices((v) => !v)}
-                        className="flex w-full items-center justify-between rounded-xl px-3 py-3.5 font-display text-lg text-white/85 hover:bg-white/5"
+                        className={`group flex w-full items-center gap-3.5 rounded-xl px-2.5 py-2.5 font-display text-lg hover:bg-white/5 ${isActive(item.href) ? "text-white" : "text-white/85"}`}
                       >
-                        <span className="flex items-center gap-2">
-                          {item.label} <Chevron open={mobileServices} />
-                        </span>
-                        <span className="font-mono text-xs text-fog">0{i + 1}</span>
+                        <NavIcon href={item.href} active={isActive(item.href)} />
+                        <span className="flex-1 text-left">{item.label}</span>
+                        <span className="text-fog"><Chevron open={mobileServices} /></span>
                       </button>
                       <AnimatePresence initial={false}>
                         {mobileServices && (
@@ -243,7 +280,7 @@ export default function Navbar() {
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                             transition={{ duration: 0.4, ease: EASE }}
-                            className="grid grid-cols-1 gap-1 overflow-hidden px-1 pb-2 sm:grid-cols-2"
+                            className="ml-[1.9rem] grid grid-cols-1 gap-1 overflow-hidden border-l border-white/[0.08] pb-2 pl-3 sm:grid-cols-2"
                           >
                             {services.tabs.flatMap((g) => g.items).map((s) => (
                               <li key={s.slug}>
@@ -269,10 +306,11 @@ export default function Navbar() {
                       href={item.href}
                       onClick={closeAll}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className="flex items-center justify-between rounded-xl px-3 py-3.5 font-display text-lg text-white/85 hover:bg-white/5"
+                      className={`group flex items-center gap-3.5 rounded-xl px-2.5 py-2.5 font-display text-lg hover:bg-white/5 ${isActive(item.href) ? "bg-white/[0.04] text-white" : "text-white/85"}`}
                     >
-                      {item.label}
-                      <span className="font-mono text-xs text-fog">0{i + 1}</span>
+                      <NavIcon href={item.href} active={isActive(item.href)} />
+                      <span className="flex-1">{item.label}</span>
+                      <ArrowRight />
                     </Link>
                   )}
                 </motion.li>

@@ -186,7 +186,7 @@ export function ChatWidget() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 6 }}
             transition={{ duration: 0.4, ease: EASE }}
-            className="pointer-events-auto absolute bottom-1.5 right-[4.25rem] w-max max-w-[min(15rem,calc(100vw-6rem))] rounded-2xl rounded-br-md border border-white/10 bg-ink-800/95 px-4 py-3 text-left text-sm text-white shadow-[0_20px_50px_-15px_rgb(0_0_0/0.8)] backdrop-blur"
+            className="pointer-events-auto absolute bottom-1.5 right-[4.25rem] [[data-menu-open]_&]:hidden w-max max-w-[min(15rem,calc(100vw-6rem))] rounded-2xl rounded-br-md border border-white/10 bg-ink-800/95 px-4 py-3 text-left text-sm text-white shadow-[0_20px_50px_-15px_rgb(0_0_0/0.8)] backdrop-blur"
           >
             Need help with security? <span className="text-signal-soft">Chat with us</span>
           </motion.button>
