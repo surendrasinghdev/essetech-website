@@ -93,7 +93,7 @@ export default function Hero() {
       {/* ---------- copy ---------- */}
       <motion.div
         style={reduce ? undefined : { y: textY, opacity: textOpacity }}
-        className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-5 text-center"
+        className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-5 text-center"
       >
         <motion.p
           className="eyebrow mb-6 inline-flex items-center gap-2 rounded-full border border-signal/25 bg-signal/[0.06] px-3.5 py-1.5"
@@ -110,7 +110,7 @@ export default function Hero() {
 
         <h1
           id="hero-title"
-          className="font-display text-[clamp(2.4rem,6.2vw,4.9rem)] font-semibold leading-[0.98] tracking-[-0.035em]"
+          className="font-display text-[clamp(2.1rem,5.6vw,4.4rem)] font-semibold leading-[1] tracking-[-0.035em]"
         >
           {hero.title.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">

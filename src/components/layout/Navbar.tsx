@@ -60,7 +60,7 @@ export default function Navbar() {
             href="/contact/"
             className="hidden rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink-950 transition hover:bg-signal sm:inline-flex"
           >
-            Get Protected
+            Schedule Appointment
           </Link>
           <button
             type="button"
@@ -106,7 +106,7 @@ export default function Navbar() {
               ))}
             </ul>
             <Link href="/contact/" onClick={() => setOpen(false)} className="btn-signal mt-2 w-full justify-center">
-              Get Protected
+              Schedule Appointment
             </Link>
           </motion.div>
         )}

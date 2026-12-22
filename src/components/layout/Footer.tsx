@@ -6,24 +6,14 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.06] bg-ink-950 pt-20">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.1fr_1.1fr]">
         <div>
           <Logo variant="full" className="h-14 w-auto" />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist">{footer.newsletter}</p>
-          {/* Static hosting: the form posts nowhere yet. TODO: connect a form service (e.g. Formspree) */}
-          <form className="mt-5 flex max-w-sm items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] p-1.5 focus-within:border-signal/50">
-            <label htmlFor="footer-email" className="sr-only">Email address</label>
-            <input
-              id="footer-email"
-              type="email"
-              required
-              placeholder="you@company.com"
-              className="min-w-0 flex-1 bg-transparent px-3 text-sm text-white placeholder:text-fog focus:outline-none"
-            />
-            <button type="submit" className="rounded-full bg-signal px-4 py-2 text-sm font-semibold text-ink-950 transition hover:bg-signal-soft">
-              Subscribe
-            </button>
-          </form>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist">{footer.blurb}</p>
+          <a href={site.phoneHref} className="group mt-6 inline-flex flex-col">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog">Call us anytime</span>
+            <span className="mt-1 font-display text-2xl text-white transition group-hover:text-signal">{site.phone}</span>
+          </a>
         </div>
 
         {footer.columns.map((col) => (
@@ -45,21 +35,8 @@ export default function Footer() {
           <h3 className="eyebrow !text-fog">Contact</h3>
           <ul className="mt-5 space-y-3 text-sm text-white/75">
             <li><a href={`mailto:${site.email}`} className="hover:text-signal">{site.email}</a></li>
-            <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-signal">{site.phone}</a></li>
-            <li className="text-mist">{site.address}</li>
-          </ul>
-          <ul className="mt-6 flex gap-2">
-            {footer.socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  aria-label={s.label}
-                  className="inline-flex h-9 items-center rounded-full border border-white/10 px-3 text-xs text-white/70 transition hover:border-signal/50 hover:text-signal"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
+            <li><a href={site.phoneHref} className="hover:text-signal">{site.phone}</a></li>
+            <li><a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="text-mist hover:text-signal">{site.address}</a></li>
           </ul>
         </div>
       </div>

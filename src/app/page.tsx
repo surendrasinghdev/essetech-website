@@ -7,6 +7,7 @@ import Services from "@/components/home/Services";
 import Layers from "@/components/home/Layers";
 import CommandCenter from "@/components/home/CommandCenter";
 import Process from "@/components/home/Process";
+import Careers from "@/components/home/Careers";
 import CTA from "@/components/home/CTA";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <Layers />
         <CommandCenter />
         <Process />
+        <Careers />
         <CTA />
       </main>
       <Footer />

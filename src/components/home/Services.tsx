@@ -3,16 +3,21 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { services } from "@/content/site";
+import { services, type Service } from "@/content/site";
 import { Reveal, SplitHeading } from "@/components/ui/Reveal";
 import { Arrow } from "./Hero";
 
-const ICONS = [
-  // shield, radar, lock — simple line icons
-  <path key="a" d="M12 3 19 6v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6l7-3Z" />,
-  <g key="b"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><path d="M12 12 18 6" /></g>,
-  <g key="c"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5" /></g>,
-];
+// Simple line icons, one per service
+const ICONS: Record<Service["visual"], React.ReactNode> = {
+  radar: <g><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><path d="M12 12 18 6" /></g>,
+  pulse: <path d="M3 12h4l2-5 4 10 2-5h6" />,
+  shield: <g><path d="M12 3 19 6v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6l7-3Z" /><path d="m9 12 2 2 4-4" /></g>,
+  cloud: <path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18Z" />,
+  identity: <g><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></g>,
+  data: <g><ellipse cx="12" cy="6" rx="7" ry="2.8" /><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8" /></g>,
+  network: <g><circle cx="12" cy="5" r="2" /><circle cx="5" cy="18" r="2" /><circle cx="19" cy="18" r="2" /><path d="M11 6.8 6 16.2M13 6.8l5 9.4M7 18h10" /></g>,
+  gauge: <g><path d="M4 16a8 8 0 1 1 16 0" /><path d="m12 16 4-5" /></g>,
+};
 
 export default function Services() {
   const [active, setActive] = useState(services.tabs[0].id);
@@ -84,7 +89,7 @@ export default function Services() {
               exit="exit"
               variants={{ show: { transition: { staggerChildren: 0.07 } } }}
             >
-              {tab.items.map((item, i) => (
+              {tab.items.map((item) => (
                 <motion.li
                   key={item.title}
                   variants={{
@@ -94,18 +99,26 @@ export default function Services() {
                   }}
                 >
                   <Link
-                    href="/services/"
-                    className="group relative flex h-full min-h-[280px] flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-b from-ink-800 to-ink-900 p-7 transition-colors duration-500 hover:border-signal/40"
+                    href={`/services/${item.slug}/`}
+                    className="group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-b from-ink-800 to-ink-900 p-7 transition-colors duration-500 hover:border-signal/40"
                   >
                     {/* hover glow */}
                     <span aria-hidden="true" className="absolute -right-16 -top-16 size-48 rounded-full bg-signal/0 blur-3xl transition-colors duration-700 group-hover:bg-signal/20" />
                     <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-signal transition-colors group-hover:border-signal/40">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        {ICONS[i % ICONS.length]}
+                        {ICONS[item.visual]}
                       </svg>
                     </span>
-                    <h3 className="mt-auto pt-14 font-display text-xl font-medium uppercase tracking-tight text-white">{item.title}</h3>
+                    <h3 className="mt-auto pt-12 font-display text-xl font-medium uppercase tracking-tight text-white">{item.title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-mist">{item.body}</p>
+                    <ul className="mt-4 space-y-1.5">
+                      {item.points.map((pt) => (
+                        <li key={pt} className="flex items-center gap-2 text-[13px] text-white/70">
+                          <span aria-hidden="true" className="size-1 rounded-full bg-signal" />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
                     <span className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-fog">
                       Learn more
                       <span className="grid size-8 place-items-center rounded-full border border-white/10 text-white transition-all duration-500 group-hover:-rotate-45 group-hover:border-signal group-hover:bg-signal group-hover:text-ink-950">

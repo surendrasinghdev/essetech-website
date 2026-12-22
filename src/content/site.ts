@@ -1,11 +1,8 @@
 /**
- * All homepage copy lives here so it can be swapped in one place.
- *
- * ⚠️ PLACEHOLDER CONTENT
- * The live site (essetech-secure.tech) could not be read from the build
- * environment, so every string, number and contact detail below is a
- * stand-in. Replace each value with the client's real copy before launch.
- * Search for "TODO(content)" to find every spot.
+ * All homepage copy lives here so it can be changed in one place.
+ * Source: the client's live site (essetech-secure.tech), lightly edited
+ * for length and flow in each section. No figures were invented: the only
+ * numbers used (500+, 24/7, CAGE code, registration number) come from the live site.
  */
 
 export const site = {
@@ -14,10 +11,12 @@ export const site = {
   tagline: "Where Technology Meets Trusted Security",
   url: "https://essetech-secure.tech",
   description:
-    "EsseTech protects businesses with proactive cybersecurity: assessment, monitoring and response, built around your infrastructure.", // TODO(content)
-  email: "hello@essetech-secure.tech", // TODO(content)
-  phone: "+00 000 000 0000", // TODO(content)
-  address: "Your office address", // TODO(content)
+    "EsseTech Secure delivers enterprise-grade cybersecurity: managed detection & response, SOC monitoring, cloud security, incident response and vulnerability assessments that keep your business secure 24/7.",
+  email: "info@essetech-secure.tech",
+  phone: "(985) 277-9472",
+  phoneHref: "tel:+19852779472",
+  address: "92 W Paces Ferry RD NW Unit 7003, Atlanta, GA 30305",
+  mapUrl: "https://maps.app.goo.gl/tjxtaMhK3a8sUU5ZA",
 };
 
 export const nav = [
@@ -29,130 +28,204 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "Cybersecurity · Built to defend", // TODO(content)
-  title: ["Security that locks", "every layer down"], // TODO(content)
+  eyebrow: "Advanced cybersecurity solutions",
+  title: ["Protect your business", "from modern cyber threats"],
   subtitle:
-    "We find the gaps before attackers do, then harden, monitor and protect your systems, data and people around the clock.", // TODO(content)
-  primaryCta: { label: "Get a Security Assessment", href: "/contact/" },
+    "Enterprise-grade cybersecurity that defends your organisation against ransomware, data breaches, advanced persistent threats and evolving digital risks, around the clock.",
+  primaryCta: { label: "Schedule Consultation", href: "/contact/" },
   secondaryCta: { label: "Explore Services", href: "/services/" },
   // Labels that float around the animated vault cabinet
-  tags: ["Threat Isolation", "Data Encryption", "Access Control", "24/7 Monitoring"], // TODO(content)
+  tags: ["AI Threat Detection", "Cloud Security", "Data Protection", "24/7 SOC Monitoring"],
 };
 
-export const capabilities = [
-  // Scrolling marquee under the hero. TODO(content)
-  "Penetration Testing",
-  "Vulnerability Assessment",
-  "Cloud Security",
-  "Network Defense",
-  "Incident Response",
-  "Security Audits",
-  "Compliance",
-  "Endpoint Protection",
+export type Service = {
+  slug: string;
+  title: string;
+  body: string;
+  points: [string, string];
+  visual: "radar" | "pulse" | "shield" | "cloud" | "identity" | "data" | "network" | "gauge";
+};
+
+export const serviceList: Service[] = [
+  {
+    slug: "managed-detection-response",
+    title: "Managed Detection & Response",
+    body: "Detect and neutralise advanced threats with proactive monitoring, behavioural analytics and real-time incident response.",
+    points: ["Proactive threat hunting", "Behavioural analytics"],
+    visual: "radar",
+  },
+  {
+    slug: "soc-monitoring",
+    title: "SOC Monitoring",
+    body: "Continuous Security Operations Center monitoring that spots suspicious activity and escalates critical events in real time.",
+    points: ["24/7 continuous monitoring", "Rapid incident escalation"],
+    visual: "pulse",
+  },
+  {
+    slug: "incident-response",
+    title: "Incident Response",
+    body: "Minimise downtime and recover quickly with expert-led incident response, digital forensics and containment.",
+    points: ["Threat containment", "Digital forensics & recovery"],
+    visual: "shield",
+  },
+  {
+    slug: "cloud-security",
+    title: "Cloud Security",
+    body: "Secure public, private and hybrid cloud environments with workload monitoring and secure cloud architecture.",
+    points: ["Cloud visibility", "Misconfiguration risk reduction"],
+    visual: "cloud",
+  },
+  {
+    slug: "identity-access-management",
+    title: "Identity & Access Management",
+    body: "Control who can reach what. Secure digital identities and stop unauthorised access across your IT environment.",
+    points: ["Privileged access management", "Third-party access security"],
+    visual: "identity",
+  },
+  {
+    slug: "data-protection",
+    title: "Data Protection",
+    body: "Protect your most valuable asset. Prevent data loss and keep sensitive information secure in use, in transit and at rest.",
+    points: ["Data loss prevention", "Data classification & visibility"],
+    visual: "data",
+  },
+  {
+    slug: "vulnerability-assessments",
+    title: "Vulnerability Assessments",
+    body: "Find weaknesses, misconfigurations and exploitable vulnerabilities before attackers can compromise your systems.",
+    points: ["Network & application review", "Configuration analysis"],
+    visual: "network",
+  },
+  {
+    slug: "cyber-risk-assessments",
+    title: "Cyber Risk Assessments",
+    body: "Understand your risk exposure, evaluate threats and prioritise the security improvements that matter most.",
+    points: ["Threat analysis", "Risk prioritisation"],
+    visual: "gauge",
+  },
 ];
 
-export const stats = {
-  heading: ["Driven by real-world", "intelligence, we build", "security that holds."], // TODO(content)
-  items: [
-    // TODO(content): replace with verified client numbers only
-    { value: 250, suffix: "+", label: "Security assessments delivered" },
-    { value: 99.9, suffix: "%", decimals: 1, label: "Monitored uptime across client systems" },
-    { value: 24, suffix: "/7", label: "Threat monitoring and response" },
-    { value: 15, suffix: "min", label: "Average time to first response" },
+const bySlug = (s: string) => serviceList.find((x) => x.slug === s)!;
+
+// Scrolling ticker under the hero
+export const capabilities = serviceList.map((s) => s.title);
+
+export const about = {
+  eyebrow: "Trusted cybersecurity experts",
+  heading: ["Our commitment", "to digital security", "excellence."],
+  body: "EsseTech Secure is a trusted cybersecurity partner helping organisations strengthen their digital infrastructure against evolving cyber threats. From cloud security and vulnerability assessments to managed detection and response, we deliver advanced protection that safeguards critical business assets while keeping operations running.",
+  highlights: ["AI-powered threat detection", "24/7 security monitoring"],
+  cta: { label: "Learn more about us", href: "/about/" },
+  stats: [
+    { value: 500, suffix: "+", label: "Protected endpoints" },
+    { value: 24, suffix: "/7", label: "Threat monitoring" },
   ],
+  recognition: {
+    title: "Trusted, certified & industry aligned",
+    items: [
+      { label: "SAM.gov registered", detail: "CAGE Code 16GQ9" },
+      { label: "PIEE", detail: "Procurement Integrated Enterprise Environment" },
+      { label: "Registration", detail: "532284" },
+    ],
+  },
 };
 
+export const layers = {
+  eyebrow: "Defence in depth",
+  title: ["One partner.", "Every layer covered."],
+  note: "Layered protection across your network, cloud, identities and incident response.",
+  items: [
+    { n: "01", title: "Network", visual: "network", href: "/services/vulnerability-assessments/",
+      body: "Evaluate networks, servers and connected devices to find vulnerabilities before they are exploited." },
+    { n: "02", title: "Cloud", visual: "cloud", href: "/services/cloud-security/",
+      body: "Gain visibility across cloud assets, workloads and user activity, and close risky misconfigurations." },
+    { n: "03", title: "Identity", visual: "identity", href: "/services/identity-access-management/",
+      body: "Make sure users only reach the systems and data their role requires, privileged accounts included." },
+    { n: "04", title: "Response", visual: "response", href: "/services/incident-response/",
+      body: "Isolate affected systems fast, investigate the root cause and restore operations with confidence." },
+  ],
+} as const;
+
 export const services = {
-  eyebrow: "What we do",
-  title: ["Need to secure your", "digital ecosystem?"],
+  eyebrow: "Our services",
+  title: ["Comprehensive cybersecurity", "for modern businesses"],
   subtitle:
-    "From a one-time audit to continuous protection, every engagement is scoped around how your business actually runs.", // TODO(content)
+    "Eight specialist services that work as one defence: detecting threats early, protecting what matters and proving where you stand.",
   tabs: [
-    // TODO(content): map to the client's real service list
     {
-      id: "assess",
-      label: "Assess",
-      items: [
-        { title: "Penetration Testing", body: "Real-world attack simulation against your web apps, APIs and networks." },
-        { title: "Vulnerability Assessment", body: "Continuous scanning with prioritised, plain-language remediation." },
-        { title: "Security Audit", body: "A full review of policies, configuration and controls against best practice." },
-      ],
+      id: "detect",
+      label: "Detect & Respond",
+      items: [bySlug("managed-detection-response"), bySlug("soc-monitoring"), bySlug("incident-response")],
     },
     {
       id: "protect",
       label: "Protect",
-      items: [
-        { title: "Network Security", body: "Firewall, segmentation and traffic hardening that blocks lateral movement." },
-        { title: "Cloud Security", body: "Locked-down configuration for AWS, Azure and GCP workloads." },
-        { title: "Endpoint Protection", body: "Every laptop, server and device hardened and monitored." },
-      ],
+      items: [bySlug("cloud-security"), bySlug("identity-access-management"), bySlug("data-protection")],
     },
     {
-      id: "respond",
-      label: "Respond",
-      items: [
-        { title: "Incident Response", body: "A rapid team that contains, investigates and recovers from attacks." },
-        { title: "24/7 Monitoring", body: "Round-the-clock detection with alerts ranked by real risk." },
-        { title: "Forensics", body: "Evidence-grade analysis of what happened, how, and how to stop it." },
-      ],
-    },
-    {
-      id: "comply",
-      label: "Comply",
-      items: [
-        { title: "Compliance Readiness", body: "Get audit-ready for ISO 27001, SOC 2, GDPR and more." },
-        { title: "Policy & Governance", body: "Security policies your team will actually follow." },
-        { title: "Security Training", body: "Phishing simulations and awareness training for every employee." },
-      ],
+      id: "assess",
+      label: "Assess",
+      items: [bySlug("vulnerability-assessments"), bySlug("cyber-risk-assessments")],
     },
   ],
-};
-
-export const layers = {
-  eyebrow: "Defense in depth",
-  title: ["One partner.", "Every layer protected."],
-  note: "Connected protection. No gaps. No guesswork.", // TODO(content)
-  items: [
-    { n: "01", title: "Network", body: "Monitor traffic and stop suspicious behaviour in real time.", visual: "network" },
-    { n: "02", title: "Cloud", body: "Protect infrastructure, workloads and sensitive data in the cloud.", visual: "cloud" },
-    { n: "03", title: "Identity", body: "Secure identities, access permissions and privileged accounts.", visual: "identity" },
-    { n: "04", title: "Response", body: "Detect, investigate and respond to incidents faster.", visual: "response" },
-  ] as const,
-};
-
-export const command = {
-  eyebrow: "Visibility",
-  title: ["Every threat.", "One command center."],
-  subtitle: "A clear view of your security posture, and the power to act on it.", // TODO(content)
 };
 
 export const workflow = {
   eyebrow: "How we work",
-  title: ["From first scan", "to full control"],
+  title: ["From first conversation", "to continuous protection"],
+  intro: "A clear, three-step engagement built around your infrastructure, your risks and the way your business runs.",
   steps: [
-    // TODO(content)
-    { title: "Discover", body: "We map your assets, users and attack surface so nothing stays hidden." },
-    { title: "Assess", body: "Manual and automated testing exposes real, exploitable risk, ranked by impact." },
-    { title: "Harden", body: "We fix what matters first and help your team close the gaps for good." },
-    { title: "Monitor", body: "Continuous detection and response keeps you protected as threats evolve." },
+    {
+      title: "Security Assessment",
+      body: "We discuss your infrastructure, risks and cybersecurity challenges with our specialists to identify vulnerabilities and security gaps.",
+    },
+    {
+      title: "Tailored Strategy",
+      body: "We build a customised cybersecurity framework and defence strategy aligned with your business operations.",
+    },
+    {
+      title: "Continuous Protection",
+      body: "Proactive monitoring, threat detection and rapid incident response keep you secure and resilient for the long term.",
+    },
   ],
+};
+
+export const command = {
+  eyebrow: "Stay ahead",
+  title: ["Strengthen your", "cyber defences today."],
+  subtitle:
+    "Cyber threats evolve every day. Our experts keep you ahead with proactive monitoring, advanced threat intelligence and rapid response designed to minimise risk and maximise resilience.",
+};
+
+export const careers = {
+  eyebrow: "Build meaningful careers",
+  title: "Build your career in cybersecurity",
+  body: "Join a team of cybersecurity innovators protecting businesses against sophisticated digital threats. Work alongside experts in threat intelligence, incident response, cloud security and AI-driven defence.",
+  cta: { label: "View open positions", href: "/contact/" },
+  areas: ["Threat intelligence", "Incident response", "Cloud security", "AI-driven defence"],
 };
 
 export const cta = {
-  title: ["Streamline your security with", "unified visibility and rapid response."], // TODO(content)
-  button: { label: "Book a Free Consultation", href: "/contact/" },
+  title: ["Protecting businesses through", "advanced cybersecurity solutions."],
+  button: { label: "Book a Security Consultation", href: "/contact/" },
 };
 
 export const footer = {
-  newsletter: "Get security insights in your inbox.", // TODO(content)
+  blurb: "Protecting businesses through advanced cybersecurity solutions.",
   columns: [
-    { title: "Company", links: [{ label: "About", href: "/about/" }, { label: "Team", href: "/team/" }, { label: "Blog", href: "/blog/" }, { label: "Contact", href: "/contact/" }] },
-    { title: "Services", links: [{ label: "Penetration Testing", href: "/services/" }, { label: "Cloud Security", href: "/services/" }, { label: "Incident Response", href: "/services/" }, { label: "Compliance", href: "/services/" }] },
-  ],
-  socials: [
-    // TODO(content): real profile URLs
-    { label: "LinkedIn", href: "#" },
-    { label: "X", href: "#" },
-    { label: "Instagram", href: "#" },
+    {
+      title: "Company",
+      links: [
+        { label: "Home", href: "/" },
+        { label: "About", href: "/about/" },
+        { label: "Team", href: "/team/" },
+        { label: "Blog", href: "/blog/" },
+        { label: "Contact", href: "/contact/" },
+      ],
+    },
+    {
+      title: "Services",
+      links: serviceList.map((s) => ({ label: s.title, href: `/services/${s.slug}/` })),
+    },
   ],
 };

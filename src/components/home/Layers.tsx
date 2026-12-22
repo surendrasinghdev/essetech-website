@@ -120,7 +120,7 @@ export default function Layers() {
               style={{ transformOrigin: "top center" }}
               className="bg-ink-900"
             >
-              <Link href="/services/" className="group flex h-full flex-col">
+              <Link href={item.href} className="group flex h-full flex-col">
                 <div className="relative aspect-[26/19] overflow-hidden border-b border-white/[0.06] bg-[radial-gradient(ellipse_at_50%_60%,rgb(58_160_209/0.08),transparent_70%)]">
                   <LayerVisual kind={item.visual} />
                   <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.2em] text-fog">Layer {item.n}</span>

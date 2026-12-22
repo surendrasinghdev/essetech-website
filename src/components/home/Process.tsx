@@ -42,7 +42,7 @@ export default function Process() {
           />
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-sm leading-relaxed text-mist">
-              A clear, repeatable engagement model, so you always know what is happening and why.
+              {workflow.intro}
             </p>
           </Reveal>
         </div>
