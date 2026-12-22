@@ -27,7 +27,6 @@ export function ChatWidget() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [nudge, setNudge] = useState(false);
-  const opened = useRef(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [step, setStep] = useState<Step>("service");
   const [typing, setTyping] = useState(false);
@@ -78,24 +77,13 @@ export function ChatWidget() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  // A small "Need help?" hint, once per visit, a few seconds after load.
+  // "Need help?" hint next to the launcher: always shown while the chat is closed (fades in shortly after load).
   useEffect(() => {
-    if (sessionStorage.getItem("chat-nudged")) return;
-    const show = setTimeout(() => {
-      if (opened.current) return;
-      setNudge(true);
-      sessionStorage.setItem("chat-nudged", "1");
-    }, 6000);
-    const hide = setTimeout(() => setNudge(false), 16000);
-    return () => {
-      clearTimeout(show);
-      clearTimeout(hide);
-    };
+    const show = setTimeout(() => setNudge(true), 1200);
+    return () => clearTimeout(show);
   }, []);
 
   const toggle = () => {
-    setNudge(false);
-    opened.current = true;
     setOpen((o) => {
       if (!o && msgs.length === 0) start();
       return !o;
@@ -224,7 +212,7 @@ export function ChatWidget() {
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-signal/70 to-transparent" />
               <span className="relative grid size-10 place-items-center rounded-full border border-signal/30 bg-ink-800">
                 <svg viewBox="0 0 94 100" className="h-5 w-5" aria-hidden="true"><path d={ICON} fill="#3aa0d1" /></svg>
-                <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-ink-900 bg-signal" />
+                <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-ink-900 bg-emerald-400" />
               </span>
               <div className="min-w-0 flex-1">
                 <p id="chat-title" className="font-display text-[15px] font-medium text-white">{site.name}</p>

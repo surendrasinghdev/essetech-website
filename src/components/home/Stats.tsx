@@ -2,11 +2,13 @@
 
 import { motion } from "motion/react";
 import { ActionLink } from "@/components/ui/Button";
-import { about } from "@/content/site";
+import Link from "next/link";
+import { about, serviceList } from "@/content/site";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** About block: bar-code style "data wall" and copy on the left, metrics and registrations on the right. */
+/** About block: bar-code style "data wall" and copy on the left, metrics and the full service list on the right. */
 export default function Stats() {
   return (
     <section aria-labelledby="about-title" className="relative overflow-hidden bg-ink-950 py-20 sm:py-24">
@@ -60,7 +62,8 @@ export default function Stats() {
           </Reveal>
         </div>
 
-        <dl className="grid grid-cols-1 gap-px self-start overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.06] sm:grid-cols-2 lg:mt-10">
+        <div className="flex flex-col gap-6 lg:mt-10">
+        <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.06] sm:grid-cols-2">
           {about.stats.map((s, i) => (
             <motion.div
               key={s.label}
@@ -82,6 +85,44 @@ export default function Stats() {
             </motion.div>
           ))}
         </dl>
+
+        {/* coverage: every service, one click away */}
+        <motion.div
+          className="relative overflow-hidden rounded-3xl border border-white/[0.06] bg-ink-900 p-6 sm:p-8"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+          transition={{ duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-signal/60 to-transparent" />
+          <div className="flex items-center justify-between gap-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog">03 / What we cover</p>
+            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-400">
+              <span aria-hidden="true" className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400/60" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+              </span>
+              Always on
+            </span>
+          </div>
+          <ul className="mt-5 grid gap-x-6 sm:grid-cols-2">
+            {serviceList.map((s) => (
+              <li key={s.slug} className="border-t border-white/[0.06]">
+                <Link
+                  href={`/services/${s.slug}/`}
+                  className="group flex items-center gap-3 py-3.5 text-[15px] text-white/85 transition-colors hover:text-white"
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-signal/20 bg-signal/[0.06] text-signal transition-colors group-hover:border-signal/60">
+                    <ServiceIcon kind={s.visual} size={18} />
+                  </span>
+                  <span className="flex-1 leading-snug">{s.title}</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0 text-fog transition-transform group-hover:translate-x-0.5 group-hover:text-signal"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+        </div>
       </div>
     </section>
   );
