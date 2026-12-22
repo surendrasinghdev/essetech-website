@@ -18,7 +18,7 @@ npm run build
 The finished site is written to `out/`.
 
 - **Hostinger:** upload the *contents* of `out/` (including `.htaccess`) to `public_html/`.
-- **GitHub Pages:** pushing to `main` runs `.github/workflows/deploy-pages.yml`, which builds and publishes automatically. In the repo go to *Settings → Pages → Source* and pick **GitHub Actions** once.
+- **GitHub Pages:** pushing to `main` runs `.github/workflows/deploy-pages.yml`, which builds the site and publishes it to the `gh-pages` branch automatically.
 
 ## Content
 
